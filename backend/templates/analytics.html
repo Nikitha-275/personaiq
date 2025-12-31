@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header-section">
+    <h1>Analytics Dashboard</h1>
+    <p>Real-time insights into your marketing operations.</p>
+</div>
+
+<div class="features-grid">
+    <div class="card" style="text-align: center;">
+        <h2 style="font-size: 3rem; margin: 10px 0; color: #2ecc71;">{{ total_customers }}</h2>
+        <p>Total Customers Analyzed</p>
+    </div>
+    <div class="card" style="text-align: center;">
+        <h2 style="font-size: 3rem; margin: 10px 0; color: #3498db;">{{ ai_calls }}</h2>
+        <p>AI Content Generations</p>
+    </div>
+    <div class="card" style="text-align: center;">
+        <h2 style="font-size: 3rem; margin: 10px 0; color: #9b59b6;">{{ segments_count }}</h2>
+        <p>Active Customer Segments</p>
+    </div>
+</div>
+
+<div class="results-section">
+    <h2>Recent Activity Log</h2>
+    <ul>
+        <li>Analyzed batch #1023 (150 customers) - <em>2 mins ago</em></li>
+        <li>Generated Instagram caption for "SmartWatch" - <em>15 mins ago</em></li>
+        <li>User Query: "Show top spenders" - <em>1 hour ago</em></li>
+    </ul>
+</div>
+{% endblock %}

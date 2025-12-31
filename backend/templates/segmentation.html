@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header-section">
+    <h1>Customer Segmentation</h1>
+    <p>Upload your customer CSV file to automatically group them into AI-driven segments.</p>
+</div>
+
+<div class="form-container">
+    <form action="/segmentation" method="post" enctype="multipart/form-data">
+        <label for="file">Upload CSV File:</label>
+        <input type="file" name="file" id="file" required accept=".csv">
+
+        <label for="clusters">Number of Segments (k):</label>
+        <select name="clusters" id="clusters">
+            <option value="2">2 Segments</option>
+            <option value="3" selected>3 Segments</option>
+            <option value="4">4 Segments</option>
+            <option value="5">5 Segments</option>
+        </select>
+
+        <button type="submit">Analyze Segments</button>
+    </form>
+</div>
+
+{% if error %}
+<div class="error-message" style="color: red; text-align: center; margin-top: 1rem;">
+    {{ error }}
+</div>
+{% endif %}
+
+{% if insights %}
+<div class="insights-section" style="margin-bottom: 2rem;">
+    <h2>Segment Insights</h2>
+    <div class="features-grid">
+        {% for insight in insights %}
+        <div class="card" style="background: #e8f6f3; border-left: 4px solid #27ae60;">
+            <h3 style="margin-bottom:0.5rem;">Segment {{ insight.id }}</h3>
+            <p style="font-weight:bold; font-size: 1.1rem; color: #2c3e50;">{{ insight.label }}</p>
+            <p style="font-size: 0.9rem; margin-top:0.5rem; color: #7f8c8d;">
+                Avg Income: {{ "%.1f"|format(insight.stats.annual_income) }}k<br>
+                Avg Score: {{ "%.1f"|format(insight.stats.spending_score) }}
+            </p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% if results %}
+<div class="results-section">
+    <h2>Detailed Customer List</h2>
+    <div style="overflow-x: auto;">
+        <table>
+            <thead>
+                <tr>
+                    {% for key in results[0].keys() %}
+                    <th>{{ key }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in results %}
+                <tr>
+                    {% for value in row.values() %}
+                    <td>{{ value }}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

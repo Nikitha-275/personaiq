@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header-section">
+    <h1>Product Recommendations</h1>
+    <p>Simulate AI-driven personalized product suggestions for users.</p>
+</div>
+
+<div class="form-container">
+    <form action="/recommendations" method="post">
+        <label for="user_id">Select User Profile:</label>
+        <select name="user_id" id="user_id">
+            <option value="1">User 1 (Tech Enthusiast)</option>
+            <option value="2">User 2 (Fashion Lover)</option>
+            <option value="3">User 3 (Home & Lifestyle)</option>
+        </select>
+        <button type="submit">Get Recommendations</button>
+    </form>
+</div>
+
+{% if recommended_products %}
+<div class="results-section">
+    <h2>Recommended for You</h2>
+    <div class="features-grid">
+        {% for product in recommended_products %}
+        <div class="card">
+            <h3>{{ product.name }}</h3>
+            <p>Category: <strong>{{ product.category }}</strong></p>
+            <p>Match Score: {{ 90 + loop.index }}%</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

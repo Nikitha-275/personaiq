@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+pandas
+numpy
+scikit-learn
+pydantic
+python-multipart
+requests
+jinja2
+sqlalchemy
+groq
+python-dotenv

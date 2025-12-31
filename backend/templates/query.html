@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header-section">
+    <h1>Natural Language Data Query</h1>
+    <p>Ask questions about your data in plain English.</p>
+</div>
+
+<div class="form-container">
+    <form action="/query" method="post">
+        <label for="query">Your Question:</label>
+        <input type="text" name="query" id="query" placeholder="e.g. Show me top 5 customers by spending score"
+            required>
+        <button type="submit">Run Query</button>
+    </form>
+</div>
+
+{% if sql_query %}
+<div class="results-section">
+    <h3>Generated SQL</h3>
+    <code
+        style="display:block; background:#eee; padding:10px; border-radius:4px; margin-bottom:1rem;">{{ sql_query }}</code>
+
+    <h3>Query Results</h3>
+    <div style="overflow-x: auto;">
+        <table>
+            <thead>
+                <tr>
+                    {% for key in results[0].keys() %}
+                    <th>{{ key }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in results %}
+                <tr>
+                    {% for value in row.values() %}
+                    <td>{{ value }}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

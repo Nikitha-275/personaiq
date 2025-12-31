@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header-section">
+    <h1>AI Content Generator</h1>
+    <p>Create engaging social media marketing copy in seconds.</p>
+</div>
+
+<div class="form-container">
+    <form action="/content-generator" method="post">
+        <label for="product_name">Product Name:</label>
+        <input type="text" name="product_name" id="product_name" placeholder="e.g. SuperFast Sneakers" required>
+
+        <label for="platform">Platform:</label>
+        <select name="platform" id="platform">
+            <option value="Instagram">Instagram</option>
+            <option value="Twitter">Twitter (X)</option>
+            <option value="LinkedIn">LinkedIn</option>
+        </select>
+
+        <label for="tone">Tone:</label>
+        <select name="tone" id="tone">
+            <option value="Exciting">Exciting</option>
+            <option value="Professional">Professional</option>
+            <option value="Casual">Casual</option>
+        </select>
+
+        <label for="target_audience">Target Audience:</label>
+        <input type="text" name="target_audience" id="target_audience" placeholder="e.g. Busy Parents, Gamers, Students"
+            required>
+
+        <label for="key_features">Key Features:</label>
+        <textarea name="key_features" id="key_features" rows="3"
+            placeholder="e.g. Waterproof, 24h Battery, Eco-friendly" required></textarea>
+
+        <label for="length">Length:</label>
+        <select name="length" id="length">
+            <option value="Short">Short (Tweet/Caption)</option>
+            <option value="Medium" selected>Medium (Standard Post)</option>
+            <option value="Long">Long (Detailed Blog/Story)</option>
+        </select>
+
+        <button type="submit">Generate Copy</button>
+    </form>
+</div>
+
+{% if generated_copy %}
+<div class="results-section">
+    <h2>Generated Content</h2>
+    <div class="card"
+        style="width: 100%; max-width: 600px; margin: 0 auto; background: #fffbe6; border: 1px solid #ffe58f;">
+        <p style="font-size: 1.2rem; font-style: italic;">"{{ generated_copy }}"</p>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
